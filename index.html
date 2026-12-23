@@ -7,8 +7,6 @@
   
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
-  
-  <script src="https://www.paypal.com/sdk/js?client-id=Ac88Ac73001nBi9ELLacJvk0N3hanPsPvwqtF-3xyBdIr7qUPWnWyRi98sINCUBXXpwY8eIQMWL2m1ut&currency=EUR"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
@@ -2149,9 +2147,10 @@ function watchGroupBadge(uid) {
 }
 
 async function loadStreets() {
-  const query = `[out:json][timeout:25];(way["highway"~"trunk|primary|secondary|tertiary|residential|unclassified|living_street"](56.45,27.25,56.55,27.42););out geom;`;
   try {
-    const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: query });
+    // Saved OpenStreetMap data (ODbL). Re-export from overpass-turbo.eu to update.
+    const res = await fetch("streets.json");
+    if (!res.ok) throw new Error("streets.json: " + res.status);
     const data = await res.json();
     allStreetData = data.elements.filter(el => el.tags && el.tags.name);
     
@@ -2315,6 +2314,7 @@ function unlockPedestrianFeature() {
   document.getElementById("pedSection").style.opacity = "1";
 }
 
+function initPayPal() {
 paypal.Buttons({
   createOrder: (data, actions) => actions.order.create({ purchase_units: [{ amount: { value: '0.67', currency_code: 'EUR' } }] }),
   onApprove: (data, actions) => actions.order.capture().then(() => {
@@ -2325,6 +2325,12 @@ paypal.Buttons({
     unlockPedestrianFeature();
   })
 }).render('#paypal-button-container');
+}
+// Load PayPal in the background so it doesn't delay the page
+const paypalScript = document.createElement('script');
+paypalScript.src = 'https://www.paypal.com/sdk/js?client-id=Ac88Ac73001nBi9ELLacJvk0N3hanPsPvwqtF-3xyBdIr7qUPWnWyRi98sINCUBXXpwY8eIQMWL2m1ut&currency=EUR';
+paypalScript.onload = initPayPal;
+document.head.appendChild(paypalScript);
 
 function openAuth(m) { openModal('auth-modal'); document.getElementById('modal-title').innerText=m==='login'?'Pieteikties':'Reģistrēties'; document.getElementById('reg-fields').style.display=m==='login'?'none':'block'; }
 async function submitAuth() {
@@ -3601,7 +3607,7 @@ function refreshFeed() {
   });
 }
 
-database.ref('feed').orderByChild('timestamp').on('value', (snapshot) => {
+database.ref('feed').orderByChild('timestamp').limitToLast(20).on('value', (snapshot) => {
   const list = document.getElementById('feed-list');
   const val = snapshot.val();
 
