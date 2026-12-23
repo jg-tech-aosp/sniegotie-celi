@@ -14,6 +14,7 @@
   <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-database-compat.js"></script>
   <link rel="icon" href="thtpic.png" type="image/png">
 
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
   <style>
     :root {
       --bg-panel: rgba(255, 255, 255, 0.9);
@@ -594,7 +595,7 @@
     .inbox-item-name { font-weight: 700; font-size: 0.9rem; }
     .inbox-item-preview { font-size: 0.8rem; opacity: 0.5; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .inbox-item.unread { border-color: var(--accent); }
-    .inbox-item.unread .inbox-item-name::after { content: ' 🔵'; font-size: 0.6rem; }
+    .inbox-item.unread .inbox-item-name::after { content: ''; display:inline-block; width:8px; height:8px; margin-left:6px; border-radius:50%; background:var(--accent); }
     /* Notification styles */
     .notif-item { padding:10px 12px; border-radius:12px; cursor:pointer; transition:0.15s; border-left:3px solid transparent; margin-bottom:6px; font-size:0.85rem; }
     .notif-item:hover { background: var(--input-bg); }
@@ -671,9 +672,29 @@
       transition:opacity 0.15s; vertical-align:middle; line-height:1;
     }
     .reply-btn:hover { opacity:1; background:var(--input-bg); }
+  
+    /* Interface cleanup */
+    :root { --bg-panel: rgba(255,255,255,.96); --shadow: 0 2px 10px rgba(10,30,50,.14); }
+    [data-theme="dark"] { --bg-panel: rgba(28,30,34,.96); }
+    body, button, input, textarea { font-family: 'Inter', system-ui, sans-serif; }
+    .ic { width: 1.25em; height: 1.25em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.25em; flex-shrink: 0; }
+    .nav-icon-group { gap: 2px; padding: 4px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+    .nav-icon-group .auth-btn { min-width: 40px; height: 40px; padding: 0 10px; background: transparent; border: 0; box-shadow: none; border-radius: 10px; }
+    .nav-icon-group .auth-btn:hover, .nav-dropdown .auth-btn:hover { background: var(--input-bg); }
+    .nav-dropdown .auth-btn { display: flex; align-items: center; gap: 10px; border: 0; background: transparent; font-weight: 500; }
+    .nav-dropdown { gap: 2px; padding: 6px; transform: scale(.96); transition: transform .15s ease, opacity .15s ease; }
+    .theme-toggle, .control-btn { width: 44px; height: 44px; border-radius: 12px; color: var(--text-main); }
+    #streetSearch { height: 44px; }
+    button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   </style>
 </head>
 <body>
+<!-- Icons: Lucide (ISC License) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /> <path d="M19 12H5" /></symbol><symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></symbol><symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m4.9 4.9 14.2 14.2" /></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" /> <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" /></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /> <circle cx="12" cy="13" r="3" /></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2" /> <circle cx="7" cy="17" r="2" /> <path d="M9 17h6" /> <circle cx="17" cy="17" r="2" /></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol><symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="m9 12 2 2 4-4" /></symbol><symbol id="i-crop" viewBox="0 0 24 24"><path d="M6 2v14a2 2 0 0 0 2 2h14" /> <path d="M18 22V8a2 2 0 0 0-2-2H2" /></symbol><symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></symbol><symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z" /> <path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z" /> <path d="M16 17h4" /> <path d="M4 13h4" /></symbol><symbol id="i-gamepad-2" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11" /> <line x1="8" x2="8" y1="9" y2="13" /> <line x1="15" x2="15.01" y1="12" y2="12" /> <line x1="18" x2="18.01" y1="10" y2="10" /> <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /> <path d="M2 12h20" /></symbol><symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9" /> <line x1="4" x2="20" y1="15" y2="15" /> <line x1="10" x2="8" y1="3" y2="21" /> <line x1="16" x2="14" y1="3" y2="21" /></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /> <path d="M3 3v5h5" /> <path d="M12 7v5l4 2" /></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></symbol><symbol id="i-loader" viewBox="0 0 24 24"><path d="M12 2v4" /> <path d="m16.2 7.8 2.9-2.9" /> <path d="M18 12h4" /> <path d="m16.2 16.2 2.9 2.9" /> <path d="M12 18v4" /> <path d="m4.9 19.1 2.9-2.9" /> <path d="M2 12h4" /> <path d="m4.9 4.9 2.9 2.9" /></symbol><symbol id="i-locate-fixed" viewBox="0 0 24 24"><line x1="2" x2="5" y1="12" y2="12" /> <line x1="19" x2="22" y1="12" y2="12" /> <line x1="12" x2="12" y1="2" y2="5" /> <line x1="12" x2="12" y1="19" y2="22" /> <circle cx="12" cy="12" r="7" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-menu" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12" /> <line x1="4" x2="20" y1="6" y2="6" /> <line x1="4" x2="20" y1="18" y2="18" /></symbol><symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /></symbol><symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <line x1="12" x2="12" y1="19" y2="22" /></symbol><symbol id="i-mic-off" viewBox="0 0 24 24"><line x1="2" x2="22" y1="2" y2="22" /> <path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2" /> <path d="M5 10v2a7 7 0 0 0 12 5" /> <path d="M15 9.34V5a3 3 0 0 0-5.68-1.33" /> <path d="M9 9v3a3 3 0 0 0 5.12 2.12" /> <line x1="12" x2="12" y1="19" y2="22" /></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol><symbol id="i-mouse-pointer-click" viewBox="0 0 24 24"><path d="M14 4.1 12 6" /> <path d="m5.1 8-2.9-.8" /> <path d="m6 12-1.9 2" /> <path d="M7.2 2.2 8 5.1" /> <path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z" /></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol><symbol id="i-phone-off" viewBox="0 0 24 24"><path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-3.33-2.67m-2.67-3.34a19.79 19.79 0 0 1-3.07-8.63A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91" /> <line x1="22" x2="2" y1="2" y2="22" /></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 17v5" /> <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z" /></symbol><symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /> <path d="M21 3v5h-5" /> <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /> <path d="M8 16H3v5" /></symbol><symbol id="i-reply" viewBox="0 0 24 24"><polyline points="9 17 4 12 9 7" /> <path d="M20 18v-2a4 4 0 0 0-4-4H4" /></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <path d="m21 21-4.3-4.3" /></symbol><symbol id="i-settings" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /> <circle cx="12" cy="12" r="3" /></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /> <path d="M20 3v4" /> <path d="M22 5h-4" /> <path d="M4 17v2" /> <path d="M5 18H3" /></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /> <path d="M12 2v2" /> <path d="M12 20v2" /> <path d="m4.93 4.93 1.41 1.41" /> <path d="m17.66 17.66 1.41 1.41" /> <path d="M2 12h2" /> <path d="M20 12h2" /> <path d="m6.34 17.66-1.41 1.41" /> <path d="m19.07 4.93-1.41 1.41" /></symbol><symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /></symbol><symbol id="i-user-plus" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <line x1="19" x2="19" y1="8" y2="14" /> <line x1="22" x2="16" y1="11" y2="11" /></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <circle cx="9" cy="7" r="4" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol><symbol id="i-video" viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></symbol><symbol id="i-zoom-in" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /> <line x1="21" x2="16.65" y1="21" y2="16.65" /> <line x1="11" x2="11" y1="8" y2="14" /> <line x1="8" x2="14" y1="11" y2="11" /></symbol></svg>
+<script>
+function ic(n){return '<svg class="ic ic-'+n+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>';}
+const NOTIF={'📝':'file-text','❤️':'heart','💬':'message-circle','👤':'user'};
+</script>
 
 <div class="auth-nav" id="auth-nav">
   <div class="sc-row-gap8" id="logged-out-ui">
@@ -685,26 +706,26 @@
     <button class="auth-btn" onclick="handleLogout()">Iziet</button>
     <!-- Icon buttons - hidden on mobile -->
     <div class="nav-icon-group">
-      <button class="auth-btn sc-rel" id="dm-inbox-btn" onclick="openInbox()">📬 <span class="sc-badge" id="dm-unread-badge">!</span></button>
-      <button class="auth-btn sc-rel" onclick="openGroupsList()">👥 <span class="sc-badge" id="group-unread-badge">!</span></button>
-      <button class="auth-btn sc-rel" onclick="openNotifications()">🔔 <span class="sc-badge" id="notif-badge"></span></button>
-      <button class="auth-btn" onclick="openUserSearch()">🔍</button>
-      <button class="auth-btn" onclick="findMyLocation()">📍</button>
-      <button class="auth-btn" onclick="openGames()">🎮</button>
-      <button class="auth-btn sc-hidden-danger" id="admin-panel-btn" onclick="openAdminDashboard()">Admin ⚙️</button>
+      <button class="auth-btn sc-rel" id="dm-inbox-btn" onclick="openInbox()" title="Iesūtne" aria-label="Iesūtne"><svg class="ic ic-inbox" aria-hidden="true"><use href="#i-inbox"/></svg> <span class="sc-badge" id="dm-unread-badge">!</span></button>
+      <button class="auth-btn sc-rel" onclick="openGroupsList()" title="Grupas" aria-label="Grupas"><svg class="ic ic-users" aria-hidden="true"><use href="#i-users"/></svg> <span class="sc-badge" id="group-unread-badge">!</span></button>
+      <button class="auth-btn sc-rel" onclick="openNotifications()" title="Paziņojumi" aria-label="Paziņojumi"><svg class="ic ic-bell" aria-hidden="true"><use href="#i-bell"/></svg> <span class="sc-badge" id="notif-badge"></span></button>
+      <button class="auth-btn" onclick="openUserSearch()" title="Meklēt lietotājus" aria-label="Meklēt lietotājus"><svg class="ic ic-search" aria-hidden="true"><use href="#i-search"/></svg></button>
+      <button class="auth-btn" onclick="findMyLocation()" title="Atrast mani" aria-label="Atrast mani"><svg class="ic ic-locate-fixed" aria-hidden="true"><use href="#i-locate-fixed"/></svg></button>
+      <button class="auth-btn" onclick="openGames()" title="Spēles" aria-label="Spēles"><svg class="ic ic-gamepad-2" aria-hidden="true"><use href="#i-gamepad-2"/></svg></button>
+      <button class="auth-btn sc-hidden-danger" id="admin-panel-btn" onclick="openAdminDashboard()">Admin <svg class="ic ic-settings" aria-hidden="true"><use href="#i-settings"/></svg></button>
     </div>
     <!-- Hamburger - only on mobile -->
     <div class="hamburger-wrap sc-rel">
-      <button class="auth-btn" onclick="toggleNavDropdown()">☰</button>
+      <button class="auth-btn" onclick="toggleNavDropdown()" title="Izvēlne" aria-label="Izvēlne"><svg class="ic ic-menu" aria-hidden="true"><use href="#i-menu"/></svg></button>
       <div class="nav-dropdown" id="nav-dropdown">
-        <button class="auth-btn" onclick="openInbox(); toggleNavDropdown()">📬 Iesūtne <span class="sc-badge-inline" id="dm-unread-badge-m"></span></button>
-        <button class="auth-btn" onclick="openGroupsList(); toggleNavDropdown()">👥 Grupas</button>
-        <button class="auth-btn" onclick="openNotifications(); toggleNavDropdown()">🔔 Paziņojumi <span class="sc-badge-inline" id="notif-badge-m"></span></button>
-        <button class="auth-btn" onclick="openUserSearch(); toggleNavDropdown()">🔍 Meklēt</button>
-        <button class="auth-btn" onclick="findMyLocation(); toggleNavDropdown()">📍 Atrast mani</button>
-        <button class="auth-btn" onclick="openGames(); toggleNavDropdown()">🎮 Spēles</button>
-        <button class="auth-btn sc-hidden-danger" id="admin-panel-btn-m" onclick="openAdminDashboard(); toggleNavDropdown()">Admin ⚙️</button>
-        <button class="auth-btn" onclick="toggleTheme(); toggleNavDropdown()" id="themeBtn-m">🌙 Tumšais režīms</button>
+        <button class="auth-btn" onclick="openInbox(); toggleNavDropdown()"><svg class="ic ic-inbox" aria-hidden="true"><use href="#i-inbox"/></svg> Iesūtne <span class="sc-badge-inline" id="dm-unread-badge-m"></span></button>
+        <button class="auth-btn" onclick="openGroupsList(); toggleNavDropdown()"><svg class="ic ic-users" aria-hidden="true"><use href="#i-users"/></svg> Grupas</button>
+        <button class="auth-btn" onclick="openNotifications(); toggleNavDropdown()"><svg class="ic ic-bell" aria-hidden="true"><use href="#i-bell"/></svg> Paziņojumi <span class="sc-badge-inline" id="notif-badge-m"></span></button>
+        <button class="auth-btn" onclick="openUserSearch(); toggleNavDropdown()"><svg class="ic ic-search" aria-hidden="true"><use href="#i-search"/></svg> Meklēt</button>
+        <button class="auth-btn" onclick="findMyLocation(); toggleNavDropdown()"><svg class="ic ic-locate-fixed" aria-hidden="true"><use href="#i-locate-fixed"/></svg> Atrast mani</button>
+        <button class="auth-btn" onclick="openGames(); toggleNavDropdown()"><svg class="ic ic-gamepad-2" aria-hidden="true"><use href="#i-gamepad-2"/></svg> Spēles</button>
+        <button class="auth-btn sc-hidden-danger" id="admin-panel-btn-m" onclick="openAdminDashboard(); toggleNavDropdown()">Admin <svg class="ic ic-settings" aria-hidden="true"><use href="#i-settings"/></svg></button>
+        <button class="auth-btn" onclick="toggleTheme(); toggleNavDropdown()" id="themeBtn-m"><svg class="ic ic-moon" aria-hidden="true"><use href="#i-moon"/></svg> Tumšais režīms</button>
       </div>
     </div>
   </div>
@@ -715,10 +736,10 @@
 </div>
 
 <div class="map-controls">
-  <button class="control-btn" id="reload-streets-btn" onclick="retryLoadStreets()" title="Pārlādēt ielas">🔃</button>
+  <button class="control-btn" id="reload-streets-btn" onclick="retryLoadStreets()" title="Pārlādēt ielas"><svg class="ic ic-refresh-cw" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button>
 </div>
 
-<button class="theme-toggle" onclick="toggleTheme()" id="themeBtn">🌙</button>
+<button class="theme-toggle" onclick="toggleTheme()" title="Mainīt režīmu" aria-label="Mainīt režīmu" id="themeBtn"><svg class="ic ic-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
 <div id="map"></div>
 
 <div class="modal-overlay" id="auth-modal">
@@ -809,8 +830,8 @@
       </div>
       <div id="profile-action-btns" style="display:flex; gap:8px; margin-bottom:12px;">
         <button id="profile-follow-btn" class="btn-apply" style="display:none; margin:0; padding:10px; flex:1;" onclick="toggleFollow()">Sekot</button>
-        <button id="profile-dm-btn-wrap" class="btn-apply" style="display:none; margin:0; padding:10px; flex:1; background:var(--input-bg); color:var(--text-main); border:1px solid var(--border);" onclick="startDMFromProfile()">💬 Sūtīt ziņu</button>
-        <button id="profile-block-btn" class="btn-apply" style="display:none; margin:0; padding:10px 12px; background:var(--input-bg); color:#FF3B30; border:1px solid #FF3B30; flex-shrink:0;" onclick="toggleBlock()">🚫</button>
+        <button id="profile-dm-btn-wrap" class="btn-apply" style="display:none; margin:0; padding:10px; flex:1; background:var(--input-bg); color:var(--text-main); border:1px solid var(--border);" onclick="startDMFromProfile()"><svg class="ic ic-message-circle" aria-hidden="true"><use href="#i-message-circle"/></svg> Sūtīt ziņu</button>
+        <button id="profile-block-btn" class="btn-apply" style="display:none; margin:0; padding:10px 12px; background:var(--input-bg); color:#FF3B30; border:1px solid #FF3B30; flex-shrink:0;" onclick="toggleBlock()"><svg class="ic ic-ban" aria-hidden="true"><use href="#i-ban"/></svg></button>
       </div>
       <div class="sc-section-label">ZIŅAS</div>
       <div id="profile-posts"></div>
@@ -833,7 +854,7 @@
 <div class="modal-overlay" id="user-search-modal">
   <div class="modal-card" style="max-height:70vh; display:flex; flex-direction:column; overflow:hidden; width:340px;">
     <div class="sc-row-between">
-      <h2 class="sc-m0">🔍 Meklēt lietotājus</h2>
+      <h2 class="sc-m0"><svg class="ic ic-search" aria-hidden="true"><use href="#i-search"/></svg> Meklēt lietotājus</h2>
       <button onclick="closeUserSearch()" class="btn-small">X</button>
     </div>
     <input type="text" id="user-search-input" placeholder="Ievadi lietotājvārdu..." oninput="handleUserSearch()" style="margin-top:12px; padding:10px 14px; border-radius:12px; border:1px solid var(--border); background:var(--input-bg); color:var(--text-main); font-family:'Inter',sans-serif; flex-shrink:0;">
@@ -847,7 +868,7 @@
 <div class="modal-overlay" id="notif-modal">
   <div class="modal-card" style="max-height:75vh; display:flex; flex-direction:column; overflow:hidden; width:360px;">
     <div class="sc-row-between">
-      <h2 class="sc-m0">🔔 Paziņojumi</h2>
+      <h2 class="sc-m0"><svg class="ic ic-bell" aria-hidden="true"><use href="#i-bell"/></svg> Paziņojumi</h2>
       <div class="sc-row-gap8-align">
         <button onclick="markAllNotifsRead()" style="background:none;border:none;color:var(--accent);font-size:0.8rem;cursor:pointer;">Atzīmēt visus</button>
         <button onclick="closeNotifications()" class="btn-small">X</button>
@@ -863,7 +884,7 @@
 <div class="modal-overlay" id="inbox-modal">
   <div class="modal-card sc-modal-col-360">
     <div class="sc-row-between">
-      <h2 class="sc-m0">📬 Iesūtne</h2>
+      <h2 class="sc-m0"><svg class="ic ic-inbox" aria-hidden="true"><use href="#i-inbox"/></svg> Iesūtne</h2>
       <button onclick="closeInbox()" class="btn-small">X</button>
     </div>
     <div class="sc-scroll-pane" id="inbox-list">
@@ -881,20 +902,20 @@
         <div id="dm-online-status" style="display:flex; align-items:center; gap:5px; margin-top:2px;"></div>
       </div>
       <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
-        <button onclick="startCall()" class="dm-icon-btn" id="call-btn" title="Audio zvans">📞</button>
-        <button onclick="startVideoCall()" class="dm-icon-btn" id="video-call-btn" title="Video zvans">🎥</button>
-        <button onclick="closeDMGoBack()" class="dm-icon-btn dm-back-btn">←</button>
-        <button onclick="closeDM()" class="dm-icon-btn dm-x-btn">✕</button>
+        <button onclick="startCall()" class="dm-icon-btn" id="call-btn" title="Audio zvans"><svg class="ic ic-phone" aria-hidden="true"><use href="#i-phone"/></svg></button>
+        <button onclick="startVideoCall()" class="dm-icon-btn" id="video-call-btn" title="Video zvans"><svg class="ic ic-video" aria-hidden="true"><use href="#i-video"/></svg></button>
+        <button onclick="closeDMGoBack()" class="dm-icon-btn dm-back-btn"><svg class="ic ic-arrow-left" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+        <button onclick="closeDM()" class="dm-icon-btn dm-x-btn"><svg class="ic ic-x" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
     </div>
     <!-- Active call bar -->
     <div id="call-bar" style="background:var(--input-bg); border-radius:12px; padding:10px 14px; margin-top:8px; display:none; align-items:center; justify-content:space-between; flex-shrink:0;">
       <div style="display:flex; align-items:center; gap:8px;">
-        <span id="call-status-text" style="font-size:0.85rem; font-weight:600;">📞 Savienojas...</span>
+        <span id="call-status-text" style="font-size:0.85rem; font-weight:600;"><svg class="ic ic-phone" aria-hidden="true"><use href="#i-phone"/></svg> Savienojas...</span>
         <span id="call-timer" style="font-size:0.8rem; opacity:0.5;"></span>
       </div>
       <div style="display:flex; gap:6px; align-items:center;">
-        <button id="upgrade-to-video-btn" onclick="upgradeToVideo()" title="Pārslēgties uz video" style="display:none; background:var(--accent); color:white; border:none; border-radius:10px; padding:6px 10px; font-size:0.8rem; font-weight:700; cursor:pointer;">🎥</button>
+        <button id="upgrade-to-video-btn" onclick="upgradeToVideo()" title="Pārslēgties uz video" style="display:none; background:var(--accent); color:white; border:none; border-radius:10px; padding:6px 10px; font-size:0.8rem; font-weight:700; cursor:pointer;"><svg class="ic ic-video" aria-hidden="true"><use href="#i-video"/></svg></button>
         <button onclick="hangUp()" style="background:#FF3B30; color:white; border:none; border-radius:10px; padding:6px 14px; font-weight:700; cursor:pointer;">Beigt</button>
       </div>
     </div>
@@ -904,20 +925,20 @@
         <span class="reply-bar-name" id="dm-reply-name"></span>
         <span id="dm-reply-preview"></span>
       </div>
-      <button class="reply-bar-cancel" onclick="clearDMReply()">✕</button>
+      <button class="reply-bar-cancel" onclick="clearDMReply()"><svg class="ic ic-x" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="sc-mt8-noshrink">
       <div class="sc-hidden-rel-mb6" id="dm-photo-preview-wrap">
         <img class="sc-img-preview" id="dm-photo-preview">
-        <button class="sc-badge-btn" onclick="clearDMPhoto()">✕</button>
+        <button class="sc-badge-btn" onclick="clearDMPhoto()"><svg class="ic ic-x" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
       <div class="sc-row-gap8">
         <label class="feed-photo-label sc-icon-btn-text" title="Pievienot foto">
-          📷
+          <svg class="ic ic-camera" aria-hidden="true"><use href="#i-camera"/></svg>
           <input class="sc-hidden" type="file" id="dm-photo-input" accept="image/*" onchange="handleDMPhotoSelect(event)">
         </label>
         <input class="sc-input-flex" type="text" id="dm-input" placeholder="Raksti ziņu..." onkeydown="if(event.key==='Enter') sendDM()">
-        <button class="feed-post-btn" onclick="sendDM()">→</button>
+        <button class="feed-post-btn" onclick="sendDM()"><svg class="ic ic-arrow-right" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </div>
     </div>
   </div>
@@ -927,7 +948,7 @@
 <div class="modal-overlay" id="groups-list-modal">
   <div class="modal-card sc-modal-col-360">
     <div class="sc-row-between">
-      <h2 class="sc-m0">👥 Grupas</h2>
+      <h2 class="sc-m0"><svg class="ic ic-users" aria-hidden="true"><use href="#i-users"/></svg> Grupas</h2>
       <div class="sc-row-gap8-align">
         <button onclick="openGroupCreate()" style="background:var(--accent);color:white;border:none;border-radius:10px;padding:6px 12px;font-size:0.8rem;font-weight:700;cursor:pointer;">+ Jauna</button>
         <button onclick="closeGroupsList()" class="btn-small">X</button>
@@ -943,7 +964,7 @@
 <div class="modal-overlay" id="group-create-modal">
   <div class="modal-card group-modal-card" style="max-height:85vh; display:flex; flex-direction:column; overflow:hidden;">
     <div class="sc-row-between">
-      <h2 class="sc-m0">👥 Jauna grupa</h2>
+      <h2 class="sc-m0"><svg class="ic ic-users" aria-hidden="true"><use href="#i-users"/></svg> Jauna grupa</h2>
       <button onclick="closeGroupCreate()" class="btn-small">X</button>
     </div>
     <div class="sc-mt14-noshrink">
@@ -966,8 +987,8 @@
       <h2 style="margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; flex:1;" id="group-chat-title">Grupa</h2>
       <div style="display:flex; gap:6px; align-items:center; flex-shrink:0;">
         <button onclick="openGroupInfo()" class="dm-icon-btn" title="Grupas info">ℹ️</button>
-        <button onclick="closeGroupGoBack()" class="dm-icon-btn dm-back-btn">←</button>
-        <button onclick="closeGroup()" class="dm-icon-btn dm-x-btn">✕</button>
+        <button onclick="closeGroupGoBack()" class="dm-icon-btn dm-back-btn"><svg class="ic ic-arrow-left" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+        <button onclick="closeGroup()" class="dm-icon-btn dm-x-btn"><svg class="ic ic-x" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
     </div>
     <div class="sc-scroll-col-gap" id="group-messages"></div>
@@ -976,19 +997,19 @@
         <span class="reply-bar-name" id="grp-reply-name"></span>
         <span id="grp-reply-preview"></span>
       </div>
-      <button class="reply-bar-cancel" onclick="clearGrpReply()">✕</button>
+      <button class="reply-bar-cancel" onclick="clearGrpReply()"><svg class="ic ic-x" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="sc-mt8-noshrink">
       <div class="sc-hidden-rel-mb6" id="group-photo-preview-wrap">
         <img class="sc-img-preview" id="group-photo-preview">
-        <button class="sc-badge-btn" onclick="clearGroupPhoto()">✕</button>
+        <button class="sc-badge-btn" onclick="clearGroupPhoto()"><svg class="ic ic-x" aria-hidden="true"><use href="#i-x"/></svg></button>
       </div>
       <div class="sc-row-gap8">
         <label class="feed-photo-label sc-icon-btn-text" title="Pievienot foto">
-          📷<input class="sc-hidden" type="file" id="group-photo-input" accept="image/*" onchange="handleGroupPhotoSelect(event)">
+          <svg class="ic ic-camera" aria-hidden="true"><use href="#i-camera"/></svg><input class="sc-hidden" type="file" id="group-photo-input" accept="image/*" onchange="handleGroupPhotoSelect(event)">
         </label>
         <input class="sc-input-flex" type="text" id="group-input" placeholder="Raksti ziņu..." onkeydown="if(event.key==='Enter') sendGroupMessage()">
-        <button class="feed-post-btn" onclick="sendGroupMessage()">→</button>
+        <button class="feed-post-btn" onclick="sendGroupMessage()"><svg class="ic ic-arrow-right" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
       </div>
     </div>
   </div>
@@ -1010,12 +1031,12 @@
 
 <!-- Incoming Call Overlay -->
 <div id="incoming-call-overlay" style="display:none; position:fixed; bottom:30px; left:50%; transform:translateX(-50%); z-index:9999; background:var(--bg-panel); border:1px solid var(--border); border-radius:20px; padding:20px 28px; box-shadow:var(--shadow); backdrop-filter:blur(20px); text-align:center; min-width:280px; max-width:90vw; color:var(--text-main);">
-  <div style="font-size:1.5rem; margin-bottom:6px;" id="incoming-call-icon">📞</div>
+  <div style="font-size:1.5rem; margin-bottom:6px;" id="incoming-call-icon"><svg class="ic ic-phone" aria-hidden="true"><use href="#i-phone"/></svg></div>
   <div class="sc-bold-mb4" id="incoming-call-name">Kāds zvana...</div>
   <div style="font-size:0.8rem; opacity:0.5; margin-bottom:16px;" id="incoming-call-type">Ienākošais zvans</div>
   <div style="display:flex; gap:12px; justify-content:center;">
-    <button onclick="acceptCall()" style="background:#34C759; color:white; border:none; border-radius:12px; padding:10px 24px; font-weight:700; cursor:pointer; font-size:1rem;" id="accept-call-btn">📞</button>
-    <button onclick="declineCall()" style="background:#FF3B30; color:white; border:none; border-radius:12px; padding:10px 24px; font-weight:700; cursor:pointer; font-size:1rem;">📵</button>
+    <button onclick="acceptCall()" style="background:#34C759; color:white; border:none; border-radius:12px; padding:10px 24px; font-weight:700; cursor:pointer; font-size:1rem;" id="accept-call-btn"><svg class="ic ic-phone" aria-hidden="true"><use href="#i-phone"/></svg></button>
+    <button onclick="declineCall()" style="background:#FF3B30; color:white; border:none; border-radius:12px; padding:10px 24px; font-weight:700; cursor:pointer; font-size:1rem;"><svg class="ic ic-phone-off" aria-hidden="true"><use href="#i-phone-off"/></svg></button>
   </div>
 </div>
 
@@ -1037,14 +1058,14 @@
   </div>
   <!-- Bottom controls -->
   <div style="position:absolute; bottom:0; left:0; right:0; padding:20px 24px calc(env(safe-area-inset-bottom,0px) + 24px); background:linear-gradient(to top,rgba(0,0,0,0.8),transparent); display:flex; align-items:center; justify-content:center; gap:20px; z-index:8200;">
-    <button class="sc-vcall-btn" id="video-mute-btn" onclick="toggleVideoMic()">🎙️</button>
-    <button onclick="hangUp()" style="width:68px; height:68px; border-radius:50%; border:none; background:#FF3B30; color:white; font-size:1.6rem; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(255,59,48,0.5);">📵</button>
-    <button class="sc-vcall-btn" id="video-cam-btn" onclick="toggleVideoCamera()">📷</button>
-    <button id="video-flip-btn" onclick="flipCamera()" style="width:56px; height:56px; border-radius:50%; border:none; background:rgba(255,255,255,0.15); color:white; font-size:1.3rem; cursor:pointer; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(8px);">🔄</button>
+    <button class="sc-vcall-btn" id="video-mute-btn" onclick="toggleVideoMic()"><svg class="ic ic-mic" aria-hidden="true"><use href="#i-mic"/></svg></button>
+    <button onclick="hangUp()" style="width:68px; height:68px; border-radius:50%; border:none; background:#FF3B30; color:white; font-size:1.6rem; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 20px rgba(255,59,48,0.5);"><svg class="ic ic-phone-off" aria-hidden="true"><use href="#i-phone-off"/></svg></button>
+    <button class="sc-vcall-btn" id="video-cam-btn" onclick="toggleVideoCamera()"><svg class="ic ic-camera" aria-hidden="true"><use href="#i-camera"/></svg></button>
+    <button id="video-flip-btn" onclick="flipCamera()" style="width:56px; height:56px; border-radius:50%; border:none; background:rgba(255,255,255,0.15); color:white; font-size:1.3rem; cursor:pointer; display:flex; align-items:center; justify-content:center; backdrop-filter:blur(8px);"><svg class="ic ic-refresh-cw" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button>
   </div>
   <!-- Connecting overlay -->
   <div id="video-connecting-overlay" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; background:rgba(0,0,0,0.7); z-index:8150;">
-    <div style="font-size:3rem; margin-bottom:16px;" id="video-connecting-icon">🎥</div>
+    <div style="font-size:3rem; margin-bottom:16px;" id="video-connecting-icon"><svg class="ic ic-video" aria-hidden="true"><use href="#i-video"/></svg></div>
     <div style="color:white; font-weight:700; font-size:1.1rem; margin-bottom:8px;" id="video-connecting-name"></div>
     <div style="color:rgba(255,255,255,0.6); font-size:0.85rem;" id="video-connecting-status">Savienojas...</div>
   </div>
@@ -1061,7 +1082,7 @@
 
     <!-- Pinned Announcement -->
     <div style="margin-top:15px; padding:12px; background:var(--input-bg); border-radius:14px; border:1px solid var(--border);">
-      <div style="font-weight:700; font-size:0.8rem; margin-bottom:8px;">📌 Piesprausts paziņojums</div>
+      <div style="font-weight:700; font-size:0.8rem; margin-bottom:8px;"><svg class="ic ic-pin" aria-hidden="true"><use href="#i-pin"/></svg> Piesprausts paziņojums</div>
       <textarea id="pin-text" rows="2" placeholder="Raksti paziņojumu..." style="width:100%; padding:8px 10px; border-radius:10px; border:1px solid var(--border); background:var(--bg-panel); color:var(--text-main); font-family:'Inter',sans-serif; font-size:0.85rem; resize:none; box-sizing:border-box;"></textarea>
       <div style="display:flex; gap:8px; margin-top:8px;">
         <button class="btn-apply" style="margin-top:0; padding:10px; width:50%;" onclick="pinAnnouncement()">Piespraust</button>
@@ -1080,12 +1101,12 @@
 <div class="control-panel" id="panel">
   <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-shrink:0;">
     <h2 class="sc-m0">Ielas Statuss</h2>
-    <button onclick="closePanel()" style="background:none;border:none;color:var(--text-main);font-size:1.2rem;cursor:pointer;opacity:0.5;padding:0 4px;">✕</button>
+    <button onclick="closePanel()" style="background:none;border:none;color:var(--text-main);font-size:1.2rem;cursor:pointer;opacity:0.5;padding:0 4px;"><svg class="ic ic-x" aria-hidden="true"><use href="#i-x"/></svg></button>
   </div>
   <div class="panel-content">
-    <label class="option-card"><input type="checkbox" id="carsCheck"> <span class="sc-ml10">🚗 Netīrs braucējiem</span></label>
+    <label class="option-card"><input type="checkbox" id="carsCheck"> <span class="sc-ml10"><svg class="ic ic-car" aria-hidden="true"><use href="#i-car"/></svg> Netīrs braucējiem</span></label>
     <div id="pedSection" style="opacity:0.5; border-top:1px solid var(--border); margin-top:15px; padding-top:15px;">
-      <label class="option-card"><input type="checkbox" id="pedCheck" disabled> <span class="sc-ml10">🚶 Netīrs gājējiem</span></label>
+      <label class="option-card"><input type="checkbox" id="pedCheck" disabled> <span class="sc-ml10"><svg class="ic ic-footprints" aria-hidden="true"><use href="#i-footprints"/></svg> Netīrs gājējiem</span></label>
       <div id="pay-notice">
         <p style="font-size: 0.75rem; text-align: center;">Premium funkcija: 0.67€</p>
         <div id="paypal-guest-msg" style="display:none; font-size:0.78rem; text-align:center; opacity:0.7; padding:8px 0;">Pierakstieties, lai iegādātos Premium.</div>
@@ -1094,7 +1115,7 @@
     </div>
     <!-- Street history — admin only -->
     <div id="street-history-section" style="display:none; margin-top:15px; border-top:1px solid var(--border); padding-top:15px;">
-      <div class="sc-section-label">📋 IZMAIŅU VĒSTURE</div>
+      <div class="sc-section-label"><svg class="ic ic-history" aria-hidden="true"><use href="#i-history"/></svg> IZMAIŅU VĒSTURE</div>
       <div id="street-history-list"></div>
     </div>
   </div>
@@ -1107,22 +1128,22 @@
 </div>
 
 <!-- Feed FAB -->
-<button class="feed-fab" onclick="toggleFeed()" title="Kopienas ziņas">💬</button>
+<button class="feed-fab" onclick="toggleFeed()" title="Kopienas ziņas"><svg class="ic ic-message-circle" aria-hidden="true"><use href="#i-message-circle"/></svg></button>
 
 <!-- Feed Panel -->
 <div class="feed-panel" id="feed-panel">
   <div class="feed-header">
-    <span>💬 Kopienas ziņas</span>
+    <span><svg class="ic ic-message-circle" aria-hidden="true"><use href="#i-message-circle"/></svg> Kopienas ziņas</span>
     <div style="display:flex;gap:8px;align-items:center;">
-      <button class="sc-ghost-btn" onclick="refreshFeed()" title="Atjaunot">🔄</button>
-      <button class="sc-ghost-btn" onclick="toggleFeed()">✕</button>
+      <button class="sc-ghost-btn" onclick="refreshFeed()" title="Atjaunot"><svg class="ic ic-refresh-cw" aria-hidden="true"><use href="#i-refresh-cw"/></svg></button>
+      <button class="sc-ghost-btn" onclick="toggleFeed()"><svg class="ic ic-x" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
   </div>
   <div class="feed-compose" id="feed-compose">
     <textarea id="feed-text" rows="3" placeholder="Kas jauns Rēzeknē?"></textarea>
     <div class="feed-compose-actions">
       <label class="feed-photo-label" title="Pievienot foto">
-        📷
+        <svg class="ic ic-camera" aria-hidden="true"><use href="#i-camera"/></svg>
         <input class="sc-hidden" type="file" id="feed-photo-input" accept="image/*" onchange="handlePhotoSelect(event)">
       </label>
       <div id="feed-photo-previews" style="display:flex; gap:4px; flex-wrap:wrap;"></div>
@@ -1130,7 +1151,7 @@
     </div>
   </div>
   <div id="pinned-announcement" style="display:none; flex-shrink:0; margin:0 12px 10px; padding:12px; background:rgba(0,122,255,0.1); border:1px solid var(--accent); border-radius:14px; font-size:0.85rem;">
-    <div class="sc-bold-mb4">📌 Paziņojums</div>
+    <div class="sc-bold-mb4"><svg class="ic ic-pin" aria-hidden="true"><use href="#i-pin"/></svg> Paziņojums</div>
     <div id="pinned-text"></div>
   </div>
   <div class="feed-list" id="feed-list">
@@ -1195,16 +1216,16 @@ function toggleFeedPanel(open) {
 
 // --- GAMES ---
 const GAMES = [
-  { id: 'matiisa', name: "Matīsa spēle", icon: '🖱️', desc: 'Klikšķu spēle', url: 'https://lietupircejs-pixel.github.io/Matiisa-speele/' },
-  { id: 'breakout', name: '2048', icon: '🔢', desc: 'Klasiska skaitļu spēle', url: 'https://mgarciaisaia.github.io/2048/' },
-  { id: 'matisons', name: 'Pasaules loterija', icon: '🌍', desc: 'Simulē dzīvi', url: 'https://matisons.vercel.app/' },
+  { id: 'matiisa', name: "Matīsa spēle", icon: 'mouse-pointer-click', desc: 'Klikšķu spēle', url: 'https://lietupircejs-pixel.github.io/Matiisa-speele/' },
+  { id: 'breakout', name: '2048', icon: 'hash', desc: 'Klasiska skaitļu spēle', url: 'https://mgarciaisaia.github.io/2048/' },
+  { id: 'matisons', name: 'Pasaules loterija', icon: 'globe', desc: 'Simulē dzīvi', url: 'https://matisons.vercel.app/' },
 ];
 
 function openGames() {
   const list = document.getElementById('games-list');
   list.innerHTML = GAMES.map(g => `
     <div class="game-card" onclick="openGameFrame('${g.id}')">
-      <div class="game-icon">${g.icon}</div>
+      <div class="game-icon">${ic(g.icon)}</div>
       <div class="game-name">${g.name}</div>
       <div class="game-desc">${g.desc}</div>
     </div>
@@ -1398,7 +1419,7 @@ function openSettings() {
   document.getElementById('settings-username').value = userProfile.username || "";
   document.getElementById('settings-dob').value = userProfile.dob || "";
   document.getElementById('settings-bio').value = userProfile.bio || "";
-  document.getElementById('settings-premium-badge').innerText = userProfile.isPremium ? "Premium ✨" : "Bezmaksas";
+  document.getElementById('settings-premium-badge').innerText = userProfile.isPremium ? "Premium" : "Bezmaksas";
   const avatarEl = document.getElementById('settings-avatar');
   if (avatarEl && userProfile.photoURL) {
     avatarEl.outerHTML = `<img src="${userProfile.photoURL}" id="settings-avatar" class="user-avatar-lg" alt="avatar">`;
@@ -1406,7 +1427,7 @@ function openSettings() {
     avatarEl.innerText = (userProfile.username || '?')[0].toUpperCase();
   }
   const status = document.getElementById('pfp-upload-status');
-  if (status) status.innerText = userProfile.photoURL ? 'Bilde iestatīta ✓' : 'Nav augšupielādēts';
+  if (status) status.innerText = userProfile.photoURL ? 'Bilde iestatīta' : 'Nav augšupielādēts';
   const hideOnline = userProfile.hideOnline || false;
   const cb = document.getElementById('settings-hide-online');
   const track = document.getElementById('online-toggle-track');
@@ -1467,8 +1488,8 @@ function renderUserList() {
         <div style="font-weight:700; cursor:pointer; text-decoration:underline;" onclick="closeAdminDashboard(); openProfile('${uid}', '${u.username}')">${u.username} (${u.dob || '—'})</div>
         <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;">
           <button class="btn-small" style="background:${u.isPremium ? '#34C759' : '#8E8E93'}; color:white;" onclick="updateAdminUser('${uid}', {isPremium: ${!u.isPremium}})">${u.isPremium ? 'Noņemt Premium' : 'Dot Premium'}</button>
-          <button class="btn-small" style="background:${u.bannedDraw ? '#FF9500' : '#8E8E93'}; color:white;" onclick="updateAdminUser('${uid}', {bannedDraw: ${!u.bannedDraw}})">${u.bannedDraw ? '✓ Aizl. zīmēt' : 'Aizliegt zīmēt'}</button>
-          <button class="btn-small" style="background:${u.bannedPost ? '#FF9500' : '#8E8E93'}; color:white;" onclick="updateAdminUser('${uid}', {bannedPost: ${!u.bannedPost}})">${u.bannedPost ? '✓ Aizl. rakstīt' : 'Aizliegt rakstīt'}</button>
+          <button class="btn-small" style="background:${u.bannedDraw ? '#FF9500' : '#8E8E93'}; color:white;" onclick="updateAdminUser('${uid}', {bannedDraw: ${!u.bannedDraw}})">${u.bannedDraw ? `${ic('check')} Aizl. zīmēt` : 'Aizliegt zīmēt'}</button>
+          <button class="btn-small" style="background:${u.bannedPost ? '#FF9500' : '#8E8E93'}; color:white;" onclick="updateAdminUser('${uid}', {bannedPost: ${!u.bannedPost}})">${u.bannedPost ? `${ic('check')} Aizl. rakstīt` : 'Aizliegt rakstīt'}</button>
           <button class="btn-small" style="background:#FF3B30; color:white;" onclick="deleteAdminUser('${uid}')">Dzēst</button>
         </div>`;
       list.appendChild(row);
@@ -1516,9 +1537,9 @@ function setTheme(theme) {
   document.documentElement.setAttribute('data-theme', theme);
   Object.values(tileLayers).forEach(l => map.removeLayer(l));
   tileLayers[theme].addTo(map);
-  document.getElementById('themeBtn').innerHTML = theme === 'light' ? '🌙' : '☀️';
+  document.getElementById('themeBtn').innerHTML = theme === 'light' ? `${ic('moon')}` : `${ic('sun')}`;
   const mBtn = document.getElementById('themeBtn-m');
-  if (mBtn) mBtn.innerText = theme === 'dark' ? '☀️ Gaišais režīms' : '🌙 Tumšais režīms';
+  if (mBtn) mBtn.innerHTML = theme === 'dark' ? `${ic('sun')} Gaišais režīms` : `${ic('moon')} Tumšais režīms`;
   localStorage.setItem('theme', theme);
   currentTheme = theme;
 }
@@ -1541,7 +1562,7 @@ database.ref('streets').on('value', (snapshot) => {
 
 async function retryLoadStreets() {
   const btn = document.getElementById('reload-streets-btn');
-  btn.innerText = '⏳';
+  btn.innerHTML = `${ic('loader')}`;
   btn.style.pointerEvents = 'none';
   for (let id in streetLayersById) {
     map.removeLayer(streetLayersById[id]);
@@ -1549,7 +1570,7 @@ async function retryLoadStreets() {
   streetLayersById = {};
   selectedLayer = null;
   await loadStreets();
-  btn.innerText = '🔃';
+  btn.innerHTML = `${ic('refresh-cw')}`;
   btn.style.pointerEvents = 'auto';
 }
 
@@ -1705,8 +1726,8 @@ async function pfpConfirmCrop() {
       userProfile.photoURL = photoURL;
       const avatarEl = document.getElementById('settings-avatar');
       if (avatarEl) avatarEl.outerHTML = `<img src="${photoURL}" id="settings-avatar" class="user-avatar-lg" alt="avatar">`;
-      if (status) status.innerText = 'Saglabāts! ✓';
-      setTimeout(() => { const s = document.getElementById('pfp-upload-status'); if(s) s.innerText = 'Bilde iestatīta ✓'; }, 2000);
+      if (status) status.innerText = 'Saglabāts!';
+      setTimeout(() => { const s = document.getElementById('pfp-upload-status'); if(s) s.innerText = 'Bilde iestatīta'; }, 2000);
     } catch(e) {
       if (status) status.innerText = 'Kļūda: ' + e.message;
     }
@@ -1741,7 +1762,7 @@ function openGroupsList() {
       const item = document.createElement('div');
       item.className = `inbox-item${meta.unread ? ' unread' : ''}`;
       item.innerHTML = `
-        <div class="inbox-item-name">👥 ${meta.name || 'Grupa'}</div>
+        <div class="inbox-item-name">${ic('users')} ${meta.name || 'Grupa'}</div>
         <div class="inbox-item-preview">${meta.lastMsg || ''}</div>
       `;
       item.onclick = () => { closeGroupsList(); openGroupChat(gid, meta.name); };
@@ -1820,7 +1841,7 @@ function renderSelectedMembers() {
   Object.entries(groupSelectedMembers).forEach(([uid, username]) => {
     const chip = document.createElement('div');
     chip.className = 'group-member-chip';
-    chip.innerHTML = `<span>${username}</span><button onclick="removeGroupMember('${uid}')">✕</button>`;
+    chip.innerHTML = `<span>${username}</span><button onclick="removeGroupMember('${uid}')">${ic('x')}</button>`;
     container.appendChild(chip);
   });
 }
@@ -1896,7 +1917,7 @@ function openGroupChat(gid, name) {
         const photoHTML = msg.photo ? `<img src="${msg.photo}" onclick="openLightbox(this.src)" style="max-width:200px; border-radius:12px; margin-top:${msg.text ? '4px' : '0'}; cursor:zoom-in; display:block;">` : '';
         const replySnap = { senderName: msg.senderName, text: msg.text };
         wrap.innerHTML = `${nameLabel}${textHTML}${photoHTML}
-          <div class="dm-bubble-meta">${timeAgo(msg.timestamp)} <button class="reply-btn" onclick='setGrpReply(${JSON.stringify(replySnap)})'>↩</button></div>
+          <div class="dm-bubble-meta">${timeAgo(msg.timestamp)} <button class="reply-btn" onclick='setGrpReply(${JSON.stringify(replySnap)})'>${ic('reply')}</button></div>
         `;
         container.appendChild(wrap);
       });
@@ -1937,7 +1958,7 @@ async function sendGroupMessage() {
   const members = membersSnap.val() || {};
   const groupSnap = await database.ref(`groups/${currentGroupId}/name`).once('value');
   const groupName = groupSnap.val() || 'Grupa';
-  const preview = text || (groupPhotoBase64 ? '📷 Foto' : '');
+  const preview = text || (groupPhotoBase64 ? 'Foto' : '');
   const updates = {};
   Object.keys(members).forEach(uid => {
     updates[`user_groups/${uid}/${currentGroupId}/lastMsg`] = `${myName}: ${preview}`;
@@ -2086,7 +2107,7 @@ function openAddMemberToGroup(currentMembers) {
   closeGroupInfo();
   openModal('group-create-modal');
   document.getElementById('group-name-input').style.display = 'none';
-  document.getElementById('group-create-modal').querySelector('h2').innerText = '➕ Pievienot dalībnieku';
+  document.getElementById('group-create-modal').querySelector('h2').innerHTML = `${ic('user-plus')} Pievienot dalībnieku`;
   document.getElementById('group-member-search').value = '';
   document.getElementById('group-member-search-results').innerHTML = '';
   groupSelectedMembers = {};
@@ -2110,7 +2131,7 @@ async function addMembersToGroup() {
   updates[`groups/${currentGroupId}/memberCount`] = newCount;
   await database.ref().update(updates);
   document.getElementById('group-name-input').style.display = '';
-  document.getElementById('group-create-modal').querySelector('h2').innerText = '👥 Jauna grupa';
+  document.getElementById('group-create-modal').querySelector('h2').innerHTML = `${ic('users')} Jauna grupa`;
   const btn = document.getElementById('group-create-modal').querySelector('.btn-apply');
   btn.innerText = 'Izveidot grupu';
   btn.onclick = createGroup;
@@ -2217,7 +2238,7 @@ function applyStatus() {
     guestEdits++; localStorage.setItem('guest_edits', guestEdits);
   }
   if (userProfile?.bannedDraw) {
-    alert("⛔ Jums ir aizliegts atzīmēt ielas.");
+    alert("Jums ir aizliegts atzīmēt ielas.");
     return;
   }
 
@@ -2278,7 +2299,7 @@ async function loadStreetHistory(streetId) {
   }
   const entries = Object.values(val).reverse();
   list.innerHTML = entries.map(e => {
-    const flags = [e.cars ? '🚗' : '', e.ped ? '🚶' : ''].filter(Boolean).join(' ') || '✅ Tīrs';
+    const flags = [e.cars ? `${ic('car')}` : '', e.ped ? `${ic('footprints')}` : ''].filter(Boolean).join(' ') || `${ic('circle-check')} Tīrs`;
     return `<div style="padding:6px 0; border-bottom:1px solid var(--border); font-size:0.8rem;">
       <span class="sc-bold">${e.username}</span>
       <span style="opacity:0.5; margin-left:6px;">${timeAgo(e.timestamp)}</span>
@@ -2407,7 +2428,7 @@ function renderPhotoPreviews() {
     wrap.style.cssText = 'position:relative; display:inline-block;';
     wrap.innerHTML = `
       <img src="${src}" style="width:48px; height:48px; object-fit:cover; border-radius:8px; display:block;">
-      <button onclick="removePhoto(${i})" style="position:absolute;top:-4px;right:-4px;background:#FF3B30;color:white;border:none;border-radius:50%;width:16px;height:16px;font-size:0.6rem;cursor:pointer;line-height:16px;padding:0;">✕</button>
+      <button onclick="removePhoto(${i})" style="position:absolute;top:-4px;right:-4px;background:#FF3B30;color:white;border:none;border-radius:50%;width:16px;height:16px;font-size:0.6rem;cursor:pointer;line-height:16px;padding:0;">${ic('x')}</button>
     `;
     container.appendChild(wrap);
   });
@@ -2423,7 +2444,7 @@ async function submitPost() {
   if (!text && feedPhotos.length === 0) return;
   if (!auth.currentUser) return;
   if (userProfile?.bannedPost) {
-    alert("⛔ Jums ir aizliegts publicēt ziņas.");
+    alert("Jums ir aizliegts publicēt ziņas.");
     return;
   }
   const post = {
@@ -2576,7 +2597,7 @@ function loadComments(postId) {
     if (!val) { container.innerHTML = '<div style="opacity:0.4;font-size:0.8rem;padding:4px 0;">Nav komentāru.</div>'; return; }
     Object.entries(val).forEach(([cid, c]) => {
       const canDelete = auth.currentUser && (auth.currentUser.uid === c.uid || userProfile?.role === 'admin');
-      const badge = c.isAdmin ? ' 🛡️' : (c.isPremium ? ' ✨' : '');
+      const badge = c.isAdmin ? ` ${ic('shield')}` : (c.isPremium ? ` ${ic('sparkles')}` : '');
       const div = document.createElement('div');
       div.className = 'comment-item';
       div.innerHTML = `
@@ -2585,7 +2606,7 @@ function loadComments(postId) {
           <span class="comment-meta"> · ${timeAgo(c.timestamp)}</span>
           <div class="comment-text">${c.text}</div>
         </div>
-        ${canDelete ? `<button class="feed-item-delete" onclick="deleteComment('${postId}','${cid}')">✕</button>` : ''}
+        ${canDelete ? `<button class="feed-item-delete" onclick="deleteComment('${postId}','${cid}')">${ic('x')}</button>` : ''}
       `;
       container.appendChild(div);
     });
@@ -2595,7 +2616,7 @@ function loadComments(postId) {
 async function submitComment(postId) {
   if (!auth.currentUser) return openAuth('login');
   if (userProfile?.bannedPost) {
-    alert("⛔ Jums ir aizliegts publicēt ziņas.");
+    alert("Jums ir aizliegts publicēt ziņas.");
     return;
   }
   const input = document.getElementById(`comment-input-${postId}`);
@@ -2629,7 +2650,7 @@ function buildPostHTML(key, post, isOwner) {
   const likes = post.likes ? Object.keys(post.likes).length : 0;
   const comments = post.comments ? Object.keys(post.comments).length : 0;
   const isLiked = auth.currentUser && post.likes && post.likes[auth.currentUser.uid];
-  const badge = post.isAdmin ? ' 🛡️' : (post.isPremium ? ' ✨' : '');
+  const badge = post.isAdmin ? ` ${ic('shield')}` : (post.isPremium ? ` ${ic('sparkles')}` : '');
 
   const photos = post.photos ? Object.values(post.photos) : (post.photo ? [post.photo] : []);
   const photosHTML = photos.map(src => `<img class="feed-item-img" src="${src}" alt="foto" onclick="openLightbox(this.src)" style="cursor:zoom-in;">`).join('');
@@ -2646,10 +2667,10 @@ function buildPostHTML(key, post, isOwner) {
     ${photosHTML}
     <div class="feed-item-actions">
       <button class="action-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike('${key}', this)">
-        ❤️ <span>${likes}</span>
+        ${ic('heart')} <span>${likes}</span>
       </button>
       <button class="action-btn" onclick="toggleComments('${key}')">
-        💬 <span>${comments}</span>
+        ${ic('message-circle')} <span>${comments}</span>
       </button>
       ${isOwner ? `<button class="feed-item-delete" style="margin-left:auto;" onclick="deletePost('${key}')">Dzēst</button>` : ''}
     </div>
@@ -2658,7 +2679,7 @@ function buildPostHTML(key, post, isOwner) {
       ${auth.currentUser ? `
         <div class="comment-compose">
           <input type="text" id="comment-input-${key}" placeholder="Raksti komentāru..." onkeydown="if(event.key==='Enter') submitComment('${key}')">
-          <button class="comment-send-btn" onclick="submitComment('${key}')">→</button>
+          <button class="comment-send-btn" onclick="submitComment('${key}')">${ic('arrow-right')}</button>
         </div>` : '<div style="opacity:0.4;font-size:0.8rem;margin-top:6px;">Piesakieties, lai komentētu.</div>'}
     </div>
   `;
@@ -2696,7 +2717,7 @@ async function openProfile(uid, username) {
     blockBtn.style.display = 'block';
     const blockSnap = await database.ref(`blocks/${auth.currentUser.uid}/${uid}`).once('value');
     const isBlocked = blockSnap.exists();
-    blockBtn.innerText = isBlocked ? '✅Atbloķēt' : '🚫Bloķēt';
+    blockBtn.innerHTML = isBlocked ? `${ic('circle-check')}Atbloķēt` : `${ic('ban')}Bloķēt`;
     blockBtn.style.color = isBlocked ? 'var(--accent)' : '#FF3B30';
     blockBtn.style.border = isBlocked ? '1px solid var(--accent)' : '1px solid #FF3B30';
     blockBtn.style.width = '25%';
@@ -2734,7 +2755,7 @@ async function openProfile(uid, username) {
   const indexSnap = await database.ref('user_index/' + uid).once('value');
   const uData = u || indexSnap?.val();
   if (uData) {
-    document.getElementById('profile-badge').innerHTML = uData.role === 'admin' ? '🛡️ <strong>Admin</strong>' : (uData.isPremium ? '✨ <strong>Premium</strong>' : '👤 Bezmaksas');
+    document.getElementById('profile-badge').innerHTML = uData.role === 'admin' ? `${ic('shield')} <strong>Admin</strong>` : (uData.isPremium ? `${ic('sparkles')} <strong>Premium</strong>` : `${ic('user')} Bezmaksas`);
     const bioEl = document.getElementById('profile-bio');
     if (uData.bio) { bioEl.innerText = uData.bio; bioEl.style.display = 'block'; }
     else { bioEl.style.display = 'none'; }
@@ -2835,7 +2856,7 @@ async function openFollowList(type) {
     const name = uData?.username || 'Lietotājs';
     const item = document.createElement('div');
     item.style.cssText = 'padding:10px; cursor:pointer; border-radius:12px; transition:0.15s;';
-    item.innerHTML = `<span class="sc-bold">${name}</span>${uData?.isPremium ? ' ✨' : ''}`;
+    item.innerHTML = `<span class="sc-bold">${name}</span>${uData?.isPremium ? ` ${ic('sparkles')}` : ''}`;
     item.onmouseover = () => item.style.background = 'var(--input-bg)';
     item.onmouseout = () => item.style.background = '';
     item.onclick = () => { closeFollowList(); openProfile(u, name); };
@@ -2876,7 +2897,7 @@ async function handleUserSearch() {
     item.style.cssText = 'padding:10px 12px; cursor:pointer; border-radius:12px; transition:0.15s; display:flex; align-items:center; gap:10px;';
     item.innerHTML = `
       <div class="sc-flex1">
-        <div class="sc-bold">${u.username}${u.isPremium ? ' ✨' : ''}</div>
+        <div class="sc-bold">${u.username}${u.isPremium ? ` ${ic('sparkles')}` : ''}</div>
         ${u.bio ? `<div style="font-size:0.78rem;opacity:0.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;">${u.bio}</div>` : ''}
       </div>
     `;
@@ -2920,10 +2941,10 @@ function openNotifications() {
       item.style.cssText = 'display:flex; align-items:flex-start; gap:8px;';
       item.innerHTML = `
         <div style="flex:1; cursor:pointer;">
-          <div class="notif-item-text">${n.icon} ${n.text}</div>
+          <div class="notif-item-text">${ic(NOTIF[n.icon] || 'bell')} ${n.text}</div>
           <div class="notif-item-time">${timeAgo(n.timestamp)}</div>
         </div>
-        <button onclick="deleteNotif('${nid}', event)" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem;padding:0 2px;opacity:0.4;flex-shrink:0;" title="Dzēst">✕</button>
+        <button onclick="deleteNotif('${nid}', event)" style="background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:1rem;padding:0 2px;opacity:0.4;flex-shrink:0;" title="Dzēst">${ic('x')}</button>
       `;
       const textArea = item.querySelector('div[style]');
       if (n.uid) textArea.onclick = () => { markNotifRead(nid); closeNotifications(); openProfile(n.uid, n.username); };
@@ -3024,10 +3045,10 @@ function openDMChat() {
         const quoteHTML = buildReplyQuote(msg.replyTo);
         const textHTML = msg.text ? `<div class="dm-bubble ${isMine ? 'sent' : 'received'}">${quoteHTML}${msg.text}</div>` : (quoteHTML ? `<div class="dm-bubble ${isMine ? 'sent' : 'received'}">${quoteHTML}</div>` : '');
         const photoHTML = msg.photo ? `<img src="${msg.photo}" onclick="openLightbox(this.src)" style="max-width:200px; border-radius:12px; margin-top:${msg.text ? '4px' : '0'}; cursor:zoom-in; display:block;">` : '';
-        const receipt = isMine ? `<span style="font-size:0.65rem; opacity:0.5; margin-top:2px; display:block; text-align:right;">${msg.read ? '✓✓' : '✓'}</span>` : '';
+        const receipt = isMine ? `<span style="font-size:0.65rem; opacity:0.5; margin-top:2px; display:block; text-align:right;">${msg.read ? `${ic('check')}${ic('check')}` : `${ic('check')}`}</span>` : '';
         const replySnap = { senderName: msg.senderName || (isMine ? (userProfile?.username||'Tu') : currentDMOtherName), text: msg.text };
         wrap.innerHTML = `${textHTML}${photoHTML}
-          <div class="dm-bubble-meta">${isMine ? 'Tu' : msg.senderName} · ${timeAgo(msg.timestamp)} <button class="reply-btn" onclick='setDMReply(${JSON.stringify(replySnap)})'>↩</button></div>
+          <div class="dm-bubble-meta">${isMine ? 'Tu' : msg.senderName} · ${timeAgo(msg.timestamp)} <button class="reply-btn" onclick='setDMReply(${JSON.stringify(replySnap)})'>${ic('reply')}</button></div>
           ${receipt}
         `;
         container.appendChild(wrap);
@@ -3046,7 +3067,7 @@ let dmPhotoBase64 = null;
 
 function buildReplyQuote(replyTo) {
   if (!replyTo) return '';
-  const preview = replyTo.text ? replyTo.text.slice(0, 60) + (replyTo.text.length > 60 ? '…' : '') : '📷 Foto';
+  const preview = replyTo.text ? replyTo.text.slice(0, 60) + (replyTo.text.length > 60 ? '…' : '') : 'Foto';
   return `<div class="reply-quote"><span class="reply-quote-name">${replyTo.senderName}</span><br>${preview}</div>`;
 }
 
@@ -3092,7 +3113,7 @@ async function sendDM() {
   await database.ref(`dms/${currentDMConvId}/messages`).push({
     senderUID: myUID, senderName: myName, senderPhoto: userProfile?.photoURL || null, text: text || null, photo: dmPhotoBase64 || null, timestamp: Date.now(), read: false, replyTo: dmReplyTo || null
   });
-  const preview = text || (dmPhotoBase64 ? '📷 Foto' : '');
+  const preview = text || (dmPhotoBase64 ? 'Foto' : '');
   const ts = Date.now();
   await database.ref(`user_convs/${myUID}/${currentDMConvId}`).set({
     otherUID: currentDMOtherUID, otherName: currentDMOtherName, lastMsg: preview, lastTs: ts, unread: false
@@ -3112,7 +3133,7 @@ function setDMReply(snap) {
   const bar = document.getElementById('dm-reply-bar');
   if (!bar) return;
   document.getElementById('dm-reply-name').textContent = snap.senderName + ': ';
-  document.getElementById('dm-reply-preview').textContent = snap.text ? snap.text.slice(0,80) : '📷 Foto';
+  document.getElementById('dm-reply-preview').textContent = snap.text ? snap.text.slice(0,80) : 'Foto';
   bar.classList.add('active');
   document.getElementById('dm-input').focus();
 }
@@ -3126,7 +3147,7 @@ function setGrpReply(snap) {
   const bar = document.getElementById('grp-reply-bar');
   if (!bar) return;
   document.getElementById('grp-reply-name').textContent = snap.senderName + ': ';
-  document.getElementById('grp-reply-preview').textContent = snap.text ? snap.text.slice(0,80) : '📷 Foto';
+  document.getElementById('grp-reply-preview').textContent = snap.text ? snap.text.slice(0,80) : 'Foto';
   bar.classList.add('active');
   document.getElementById('group-input').focus();
 }
@@ -3234,7 +3255,7 @@ async function initPeerConnection(convId, isCallee) {
         document.getElementById('video-connecting-overlay').style.display = 'none';
         document.getElementById('video-call-status').innerText = 'Savienots';
       } else {
-        showCallBar('📞 Savienots');
+        showCallBar('Savienots');
       }
       startCallTimer();
     }
@@ -3277,7 +3298,7 @@ async function _initiateCall(withVideo) {
   if (!auth.currentUser || !currentDMConvId) { alert('Nav aktīvas sarunas.'); return; }
   if (peerConnection) { alert('Jau notiek zvans.'); return; }
   const myName = userProfile?.username || auth.currentUser.displayName || 'Kāds';
-  if (!withVideo) showCallBar('📞 Gaida mikrofonu...');
+  if (!withVideo) showCallBar('Gaida mikrofonu...');
   try {
     localStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: withVideo ? { facingMode: 'user' } : false });
   } catch (e) {
@@ -3303,7 +3324,7 @@ async function _initiateCall(withVideo) {
     lv.srcObject = localStream.getVideoTracks().length ? localStream : null;
     lv.style.display = localStream.getVideoTracks().length ? 'block' : 'none';
   } else {
-    showCallBar('📞 Savienojas...');
+    showCallBar('Savienojas...');
     document.getElementById('upgrade-to-video-btn').style.display = 'flex';
   }
   await initPeerConnection(currentDMConvId, false);
@@ -3323,7 +3344,7 @@ async function _initiateCall(withVideo) {
     callType: withVideo ? 'video' : 'audio',
     timestamp: Date.now()
   });
-  if (!withVideo) showCallBar('📞 Zvana...');
+  if (!withVideo) showCallBar('Zvana...');
   database.ref(`calls/${currentDMConvId}/answer`).on('value', async snap => {
     if (snap.val() && peerConnection && !peerConnection.currentRemoteDescription) {
       await peerConnection.setRemoteDescription(new RTCSessionDescription(snap.val()));
@@ -3341,7 +3362,7 @@ async function _initiateCall(withVideo) {
         document.getElementById('video-connecting-overlay').style.display = 'none';
         document.getElementById('video-call-status').innerText = 'Savienots';
       } else {
-        showCallBar('📞 Savienots');
+        showCallBar('Savienots');
       }
     }
     if (s === 'declined') { showDMNotice('Zvans noraidīts.'); hangUp(); }
@@ -3401,7 +3422,7 @@ async function acceptCall() {
     lv.srcObject = null;
     lv.style.display = 'none';
   } else {
-    showCallBar('📞 Savienots');
+    showCallBar('Savienots');
     document.getElementById('upgrade-to-video-btn').style.display = 'flex';
   }
   await initPeerConnection(incomingCallConvId, true);
@@ -3419,7 +3440,7 @@ async function acceptCall() {
     }
   });
   currentDMConvId = incomingCallConvId;
-  if (!isVideoCall) showCallBar('📞 Savienots');
+  if (!isVideoCall) showCallBar('Savienots');
   if (document.getElementById('dm-modal').style.display === 'none') {
     openModal('dm-modal');
     document.getElementById('dm-chat-title').innerText = callData.callerName;
@@ -3462,7 +3483,7 @@ function toggleVideoMic() {
   localStream.getAudioTracks().forEach(t => t.enabled = !videoMicMuted);
   const btn = document.getElementById('video-mute-btn');
   btn.style.background = videoMicMuted ? 'rgba(255,59,48,0.7)' : 'rgba(255,255,255,0.15)';
-  btn.innerText = videoMicMuted ? '🔇' : '🎙️';
+  btn.innerHTML = videoMicMuted ? `${ic('mic-off')}` : `${ic('mic')}`;
 }
 function toggleVideoCamera() {
   if (!localStream) return;
@@ -3470,7 +3491,7 @@ function toggleVideoCamera() {
   localStream.getVideoTracks().forEach(t => t.enabled = !videoCamOff);
   const btn = document.getElementById('video-cam-btn');
   btn.style.background = videoCamOff ? 'rgba(255,59,48,0.7)' : 'rgba(255,255,255,0.15)';
-  btn.innerText = videoCamOff ? '🚫' : '📷';
+  btn.innerHTML = videoCamOff ? `${ic('ban')}` : `${ic('camera')}`;
 }
 async function flipCamera() {
   if (!localStream || !peerConnection) return;
@@ -3494,12 +3515,12 @@ function watchIncomingCalls(uid) {
     if (call.callerUID === uid) return;
     incomingCallConvId = call.convId;
     incomingCallIsVideo = call.callType === 'video';
-    const icon = incomingCallIsVideo ? '🎥' : '📞';
+    const icon = incomingCallIsVideo ? `${ic('video')}` : `${ic('phone')}`;
     const typeLabel = incomingCallIsVideo ? 'Ienākošais video zvans' : 'Ienākošais zvans';
     document.getElementById('incoming-call-icon').innerText = icon;
     document.getElementById('incoming-call-name').innerText = `${call.callerName} zvana...`;
     document.getElementById('incoming-call-type').innerText = typeLabel;
-    document.getElementById('accept-call-btn').innerText = incomingCallIsVideo ? '🎥' : '📞';
+    document.getElementById('accept-call-btn').innerHTML = incomingCallIsVideo ? `${ic('video')}` : `${ic('phone')}`;
     document.getElementById('incoming-call-overlay').style.display = 'block';
     clearTimeout(autoDeclineTimer);
     autoDeclineTimer = setTimeout(() => {
@@ -3629,7 +3650,7 @@ loadStreets();
 <div class="modal-overlay" id="pfp-crop-modal" style="z-index:9999;">
   <div class="modal-card" style="width:340px;display:flex;flex-direction:column;align-items:center;gap:14px;">
     <div style="display:flex;justify-content:space-between;align-items:center;width:100%;">
-      <h2 class="sc-m0">✂️ Apgriezt bildi</h2>
+      <h2 class="sc-m0"><svg class="ic ic-crop" aria-hidden="true"><use href="#i-crop"/></svg> Apgriezt bildi</h2>
       <button onclick="closePfpCrop()" class="btn-small">X</button>
     </div>
     <div style="position:relative;width:280px;height:280px;overflow:hidden;border-radius:12px;background:#000;touch-action:none;" id="pfp-crop-area">
@@ -3649,16 +3670,16 @@ loadStreets();
       </div>
     </div>
     <div style="display:flex;align-items:center;gap:10px;width:100%;">
-      <span class="sc-text-xs-muted">🔍</span>
+      <span class="sc-text-xs-muted"><svg class="ic ic-search" aria-hidden="true"><use href="#i-search"/></svg></span>
       <input class="sc-flex1" type="range" id="pfp-crop-zoom" min="1" max="3" step="0.01" value="1" oninput="pfpUpdateTransform()">
-      <span class="sc-text-xs-muted">🔎</span>
+      <span class="sc-text-xs-muted"><svg class="ic ic-zoom-in" aria-hidden="true"><use href="#i-zoom-in"/></svg></span>
     </div>
     <button class="btn-apply" onclick="pfpConfirmCrop()" style="width:100%;margin:0;">Apstiprināt</button>
   </div>
 </div>
 
 <div id="test-banner" style="display:none; position:fixed; bottom:0; left:0; right:0; z-index:9999; background:#FF3B30; color:white; text-align:center; padding:8px; font-size:0.78rem; font-weight:700; letter-spacing:0.05em;">
-  ⚠️ THIS IS A TEST VERSION. IT MAY BE UNSTABLE. DEVS ONLY ⚠️
+  <svg class="ic ic-triangle-alert" aria-hidden="true"><use href="#i-triangle-alert"/></svg> THIS IS A TEST VERSION. IT MAY BE UNSTABLE. DEVS ONLY <svg class="ic ic-triangle-alert" aria-hidden="true"><use href="#i-triangle-alert"/></svg>
 </div>
 <script>
   window.addEventListener('load', () => {
@@ -3672,8 +3693,8 @@ loadStreets();
 <div id="games-modal" class="modal-overlay" style="z-index:3000;">
   <div class="modal-card" style="width:100%;max-width:420px;max-height:80vh;display:flex;flex-direction:column;padding:0;overflow:hidden;">
     <div style="padding:20px 24px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);">
-      <h2 style="margin:0;font-size:1.3rem;">🎮 Spēles</h2>
-      <button onclick="closeGames()" style="background:none;border:none;color:var(--text-main);font-size:1.2rem;cursor:pointer;opacity:0.5;">✕</button>
+      <h2 style="margin:0;font-size:1.3rem;"><svg class="ic ic-gamepad-2" aria-hidden="true"><use href="#i-gamepad-2"/></svg> Spēles</h2>
+      <button onclick="closeGames()" style="background:none;border:none;color:var(--text-main);font-size:1.2rem;cursor:pointer;opacity:0.5;"><svg class="ic ic-x" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div id="games-list" style="padding:16px;padding-bottom:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px;overflow-y:auto;">
       <!-- game cards injected here -->
@@ -3686,7 +3707,7 @@ loadStreets();
   <div style="width:100%;height:100%;display:flex;flex-direction:column;">
     <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:var(--bg-panel);border-bottom:1px solid var(--border);">
       <span id="game-frame-title" style="font-weight:700;font-size:1rem;color:var(--text-main);">Spēle</span>
-      <button onclick="closeGameFrame()" style="background:none;border:none;color:var(--text-main);font-size:1.3rem;cursor:pointer;opacity:0.6;">✕</button>
+      <button onclick="closeGameFrame()" style="background:none;border:none;color:var(--text-main);font-size:1.3rem;cursor:pointer;opacity:0.6;"><svg class="ic ic-x" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <iframe id="game-iframe" src="" style="flex:1;border:none;width:100%;background:#000;"></iframe>
   </div>
