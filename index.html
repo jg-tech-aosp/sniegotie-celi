@@ -684,6 +684,16 @@
     .theme-toggle, .control-btn { width: 44px; height: 44px; border-radius: 12px; color: var(--text-main); }
     #streetSearch { height: 44px; }
     button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    /* Vertical toolbar */
+    .auth-nav { align-items: flex-start; }
+    #user-tag { min-width: 40px; height: 40px; padding: 0 10px; }
+    @media (min-width: 601px) {
+      #logged-in-ui { flex-direction: column; gap: 2px !important; padding: 4px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
+      #logged-in-ui .nav-icon-group { flex-direction: column; padding: 0; background: none; border: 0; box-shadow: none; }
+      #logged-in-ui .auth-btn { width: 40px; min-width: 40px; height: 40px; padding: 0; box-shadow: none; }
+      #user-tag, #user-tag:not([disabled]) { background: transparent; border: 0; }
+      #user-tag:hover { background: var(--input-bg); }
+    }
   </style>
 </head>
 <body>
@@ -700,8 +710,7 @@ const NOTIF={'📝':'file-text','❤️':'heart','💬':'message-circle','👤':
     <button class="auth-btn" onclick="openAuth('register')">Reģistrēties</button>
   </div>
   <div id="logged-in-ui" style="display:none; gap:8px; align-items:center;">
-    <button class="auth-btn" id="user-tag" onclick="openSettings()">Ielādē...</button>
-    <button class="auth-btn" onclick="handleLogout()">Iziet</button>
+    <button class="auth-btn" id="user-tag" onclick="openSettings()" title="Konts" aria-label="Konts"><svg class="ic ic-user" aria-hidden="true"><use href="#i-user"/></svg></button>
     <!-- Icon buttons - hidden on mobile -->
     <div class="nav-icon-group">
       <button class="auth-btn sc-rel" id="dm-inbox-btn" onclick="openInbox()" title="Iesūtne" aria-label="Iesūtne"><svg class="ic ic-inbox" aria-hidden="true"><use href="#i-inbox"/></svg> <span class="sc-badge" id="dm-unread-badge">!</span></button>
@@ -710,7 +719,7 @@ const NOTIF={'📝':'file-text','❤️':'heart','💬':'message-circle','👤':
       <button class="auth-btn" onclick="openUserSearch()" title="Meklēt lietotājus" aria-label="Meklēt lietotājus"><svg class="ic ic-search" aria-hidden="true"><use href="#i-search"/></svg></button>
       <button class="auth-btn" onclick="findMyLocation()" title="Atrast mani" aria-label="Atrast mani"><svg class="ic ic-locate-fixed" aria-hidden="true"><use href="#i-locate-fixed"/></svg></button>
       <button class="auth-btn" onclick="openGames()" title="Spēles" aria-label="Spēles"><svg class="ic ic-gamepad-2" aria-hidden="true"><use href="#i-gamepad-2"/></svg></button>
-      <button class="auth-btn sc-hidden-danger" id="admin-panel-btn" onclick="openAdminDashboard()">Admin <svg class="ic ic-settings" aria-hidden="true"><use href="#i-settings"/></svg></button>
+      <button class="auth-btn sc-hidden-danger" id="admin-panel-btn" onclick="openAdminDashboard()" title="Admin" aria-label="Admin"><svg class="ic ic-settings" aria-hidden="true"><use href="#i-settings"/></svg></button>
     </div>
     <!-- Hamburger - only on mobile -->
     <div class="hamburger-wrap sc-rel">
@@ -797,6 +806,7 @@ const NOTIF={'📝':'file-text','❤️':'heart','💬':'message-circle','👤':
       </label>
     </div>
     <button class="btn-apply" onclick="updateUserSettings()">Saglabāt izmaiņas</button>
+    <button class="btn-apply" style="background:var(--input-bg); color:var(--text-main);" onclick="handleLogout()">Iziet</button>
     <button class="btn-danger" onclick="deleteOwnAccount()">Dzēst manu kontu</button>
   </div>
 </div>
@@ -1252,7 +1262,8 @@ auth.onAuthStateChanged(async (user) => {
     document.getElementById('logged-out-ui').style.display = 'none';
     document.getElementById('logged-in-ui').style.display = 'flex';
     const tag = document.getElementById('user-tag');
-    tag.innerText = userProfile?.username || user.displayName || "Lietotājs";
+    tag.title = userProfile?.username || user.displayName || "Lietotājs";
+    tag.setAttribute('aria-label', 'Konts: ' + tag.title);
     tag.disabled = false;
     if (userProfile?.role === 'admin') {
       document.getElementById('admin-panel-btn').style.display = 'block';
